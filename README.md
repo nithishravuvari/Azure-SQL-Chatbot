@@ -4,6 +4,16 @@ A natural language chatbot that converts plain English questions into SQL querie
 
 ---
 
+## Screenshots
+ 
+### Streamlit Chat UI
+![Streamlit Chat UI](screenshots/chatbot-ui.png)
+ 
+### FastAPI Docs
+![FastAPI Docs](screenshots/fastapi-docs.png)
+ 
+---
+
 ## Demo
 
 | Question | Query Type | Answer |
