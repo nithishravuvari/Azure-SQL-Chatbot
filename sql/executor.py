@@ -11,13 +11,12 @@ MAX_ROWS = 500
 def execute_sql(query: str) -> tuple[list, list]:
     try:
         with pymssql.connect(
-            server=AZURE_SQL_SERVER,
+            server=f"{AZURE_SQL_SERVER},1433",
             database=AZURE_SQL_DATABASE,
             user=AZURE_SQL_USERNAME,
             password=AZURE_SQL_PASSWORD,
-            port=1433,
             tds_version="7.4",
-            conn_properties="Encrypt=yes;TrustServerCertificate=no;"
+            encryption=True
         ) as conn:
             cursor = conn.cursor()
             cursor.execute(query)
