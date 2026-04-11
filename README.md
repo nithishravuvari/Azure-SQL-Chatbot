@@ -229,23 +229,23 @@ curl -X POST http://localhost:8000/query \
 
 ## Sample Questions
 
-**METADATA** — database structure questions:
+**METADATA**: database structure questions:
 - "How many rows are there in each table?"
 - "What tables exist in the database?"
 
-**AGGREGATION** — business metric questions:
+**AGGREGATION**: business metric questions:
 - "Which region has the highest sales?"
 - "What is the average order value?"
 - "Which product has the highest revenue?"
 - "What is the total revenue by product category?"
 
-**ROW_LEVEL** — list and detail questions:
+**ROW_LEVEL**: list and detail questions:
 - "List all products in the Electronics category"
 - "Show me all failed payments"
 - "Which customers are from the North region?"
 - "List all employees who are managers"
 
-**UNANSWERABLE** — outside the database:
+**UNANSWERABLE**: outside the database:
 - "What is the weather today?"
 - "Who is the CEO of Microsoft?"
 
