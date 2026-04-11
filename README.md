@@ -1,6 +1,6 @@
 # Azure SQL Chatbot
 
-A natural language chatbot that converts plain English questions into SQL queries and returns human-readable answers — powered by **Azure OpenAI** and **Azure SQL Database**.
+A natural language chatbot that converts plain English questions into SQL queries and returns human-readable answers powered by **Azure OpenAI** and **Azure SQL Database**.
 
 🔗 **Live Demo**: [nithish-azure-sql-chatbot.streamlit.app](https://nithish-azure-sql-chatbot.streamlit.app)
 
@@ -106,12 +106,12 @@ Azure-SQL-Chatbot/
 
 ## Key Design Decisions
 
-- **Text-to-SQL over RAG** — data is structured and numeric, SQL is more accurate than vector search
-- **Query classifier** — routes questions to hardcoded templates (METADATA) or LLM generation (AGGREGATION/ROW_LEVEL), avoiding unnecessary LLM calls
-- **Schema-aware prompting** — full schema with data types, FK relationships, and example values passed to LLM to prevent hallucinations
-- **SQL validation layer** — blocks forbidden keywords (DROP, DELETE, etc.), comment injections, and stacked queries before execution
-- **Read-only database user** — enforced at the DB level, not just in code
-- **pymssql over pyodbc** — no system-level ODBC driver required, works on Linux (Streamlit Cloud)
+- **Text-to-SQL over RAG**: data is structured and numeric, SQL is more accurate than vector search
+- **Query classifier**: routes questions to hardcoded templates (METADATA) or LLM generation (AGGREGATION/ROW_LEVEL), avoiding unnecessary LLM calls
+- **Schema-aware prompting**: full schema with data types, FK relationships, and example values passed to LLM to prevent hallucinations
+- **SQL validation layer**: blocks forbidden keywords (DROP, DELETE, etc.), comment injections, and stacked queries before execution
+- **Read-only database user**: enforced at the DB level, not just in code
+- **pymssql over pyodbc**: no system-level ODBC driver required, works on Linux (Streamlit Cloud)
 
 ---
 
