@@ -16,7 +16,7 @@ def execute_sql(query: str) -> tuple[list, list]:
             user=AZURE_SQL_USERNAME,
             password=AZURE_SQL_PASSWORD,
             tds_version="7.4",
-            encryption=True
+            encryption="require"
         ) as conn:
             cursor = conn.cursor()
             cursor.execute(query)
