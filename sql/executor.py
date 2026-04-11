@@ -10,23 +10,22 @@ MAX_ROWS = 500
 
 def execute_sql(query: str) -> tuple[list, list]:
     try:
-        with pymssql.connect(
-            server=f"{AZURE_SQL_SERVER},1433",
+        conn = pymssql.connect(
+            host=AZURE_SQL_SERVER,
             database=AZURE_SQL_DATABASE,
-            user=AZURE_SQL_USERNAME,
-            password=AZURE_SQL_PASSWORD,
-            tds_version="7.4",
-            encryption="require"
-        ) as conn:
-            cursor = conn.cursor()
-            cursor.execute(query)
+            user=f"{AZURE_SQL_USERNAME}@llm-sql-server",
+            password=AZURE_SQL_PASSWORD
+        )
+        cursor = conn.cursor()
+        cursor.execute(query)
 
-            columns = [desc[0] for desc in cursor.description]
-            rows = cursor.fetchmany(MAX_ROWS)
+        columns = [desc[0] for desc in cursor.description]
+        rows = cursor.fetchmany(MAX_ROWS)
 
-            if len(rows) == MAX_ROWS:
-                print(f"[WARNING] Result truncated to {MAX_ROWS} rows.")
+        if len(rows) == MAX_ROWS:
+            print(f"[WARNING] Result truncated to {MAX_ROWS} rows.")
 
+        conn.close()
         return columns, rows
 
     except Exception as e:
