@@ -1,4 +1,4 @@
-import pyodbc
+import pymssql
 from core.config import (
     AZURE_SQL_SERVER,
     AZURE_SQL_DATABASE,
@@ -6,23 +6,27 @@ from core.config import (
     AZURE_SQL_PASSWORD
 )
 
-def execute_sql(query: str):
-    connection_string = (
-        "DRIVER={ODBC Driver 18 for SQL Server};"
-        f"SERVER={AZURE_SQL_SERVER};"
-        f"DATABASE={AZURE_SQL_DATABASE};"
-        f"UID={AZURE_SQL_USERNAME};"
-        f"PWD={AZURE_SQL_PASSWORD};"
-        "Encrypt=yes;"
-        "TrustServerCertificate=no;"
-        "Connection Timeout=30;"
-    )
+MAX_ROWS = 500
 
-    with pyodbc.connect(connection_string) as conn:
-        cursor = conn.cursor()
-        cursor.execute(query)
+def execute_sql(query: str) -> tuple[list, list]:
+    try:
+        with pymssql.connect(
+            server=AZURE_SQL_SERVER,
+            database=AZURE_SQL_DATABASE,
+            user=AZURE_SQL_USERNAME,
+            password=AZURE_SQL_PASSWORD,
+            tds_version="7.0"
+        ) as conn:
+            cursor = conn.cursor()
+            cursor.execute(query)
 
-        columns = [column[0] for column in cursor.description]
-        rows = cursor.fetchall()
+            columns = [desc[0] for desc in cursor.description]
+            rows = cursor.fetchmany(MAX_ROWS)
 
-    return columns, rows
+            if len(rows) == MAX_ROWS:
+                print(f"[WARNING] Result truncated to {MAX_ROWS} rows.")
+
+        return columns, rows
+
+    except Exception as e:
+        raise RuntimeError(f"Database execution error: {str(e)}") from e
